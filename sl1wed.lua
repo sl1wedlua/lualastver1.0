@@ -1,8 +1,6 @@
--- 🛑 ANTI LOOP (NAJWAŻNIEJSZE)
-if getgenv().SL1WED_LOADED then
-    return
-end
-getgenv().SL1WED_LOADED = true
+-- 🛑 ANTI LOOP (loader)
+if shared.SL1WED_LOADER then return end
+shared.SL1WED_LOADER = true
 
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
@@ -14,30 +12,28 @@ if not key then
     return
 end
 
--- 📥 KEYS REPO
-local successKeys, rawKeys = pcall(function()
+-- 📥 KEYS (repo 1)
+local okKeys, rawKeys = pcall(function()
     return game:HttpGet("https://raw.githubusercontent.com/sl1wedlua/keyslua/main/keys.lua")
 end)
-
-if not successKeys or not rawKeys then
+if not okKeys then
     LocalPlayer:Kick("Key system error.")
     return
 end
 
--- 🧠 LOAD KEYS
-local func = loadstring(rawKeys)
-if not func then
+local f = loadstring(rawKeys)
+if not f then
     LocalPlayer:Kick("Key load error.")
     return
 end
 
-local ok, keys = pcall(func)
-if not ok or type(keys) ~= "table" then
+local okTbl, keys = pcall(f)
+if not okTbl or type(keys) ~= "table" then
     LocalPlayer:Kick("Invalid key data.")
     return
 end
 
--- ✅ CHECK KEY
+-- ✅ CHECK
 if not keys[key] then
     LocalPlayer:Kick("Buy The Lua First To Use It :<")
     return
@@ -45,25 +41,23 @@ end
 
 print("KEY OK ✅")
 
--- 📥 SCRIPT REPO
-local successScript, rawScript = pcall(function()
+-- 📥 SCRIPT (repo 2)
+local okScript, rawScript = pcall(function()
     return game:HttpGet("https://raw.githubusercontent.com/sl1wedlua/fullsl1wedlua/main/sl1wed.lua")
 end)
-
-if not successScript or not rawScript then
+if not okScript then
     LocalPlayer:Kick("Script load error.")
     return
 end
 
--- 🚀 EXECUTE SCRIPT
 local scriptFunc = loadstring(rawScript)
 if not scriptFunc then
     LocalPlayer:Kick("Script compile error.")
     return
 end
 
-local ok2, err = pcall(scriptFunc)
-if not ok2 then
-    warn("Script runtime error:", err)
-    LocalPlayer:Kick("Script error.")
+local okRun, err = pcall(scriptFunc)
+if not okRun then
+    warn(err)
+    LocalPlayer:Kick("Script runtime error.")
 end
